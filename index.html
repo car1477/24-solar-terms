@@ -747,7 +747,7 @@
           </div>
           <div class="sources__col reveal">
             <p class="kicker">AI 使用声明</p>
-            <p>本项目的文本、检索与代码由 <strong>DeepSeek Harness</strong> 辅助；四时场景图由 <strong>豆包（Doubao）自带生图工具</strong>生成。所有事实与数据回查 UNESCO、中国非物质文化遗产网、中国气象局等官方来源；AI 图像为示意性创作，不是实景纪实；二十四色为本作品的设计解读，不是官方标准。</p>
+            <p>本项目的文本、检索与代码由 <strong>DeepSeek Harness</strong> 辅助；四时场景图由 <strong>豆包（Doubao）自带生图工具</strong>生成。环境音为程序合成的原创氛围音，无外部采样。所有事实与数据回查 UNESCO、中国非物质文化遗产网、中国气象局等官方来源；AI 图像为示意性创作，不是实景纪实；二十四色为本作品的设计解读，不是官方标准。</p>
             <p class="note">本页为《人工智能通识Ⅰ》课程作业。不收集个人信息，不做用户追踪；图片和字体均无外部商业素材依赖。</p>
           </div>
         </div>
@@ -762,6 +762,12 @@
       <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-label="播放环境音乐" aria-pressed="false" title="播放环境音乐">
+    <span class="sound-toggle__icon" aria-hidden="true">♪</span>
+    <span class="sr-only">环境音乐</span>
+  </button>
+  <audio id="ambient-audio" src="assets/audio/ambient.mp3" loop preload="none"></audio>
 
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 </body>

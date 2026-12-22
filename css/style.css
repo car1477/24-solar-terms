@@ -467,7 +467,7 @@ ol {
 .scroll-cue {
   position: absolute;
   right: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
-  bottom: 2rem;
+  bottom: 7.2rem;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -1519,7 +1519,7 @@ ol {
 }
 
 .site-footer {
-  padding: 2rem 0;
+  padding: 2rem 0 5rem;
   background: #151513;
   color: rgba(247, 243, 234, 0.66);
 }
@@ -1550,6 +1550,54 @@ ol {
 }
 .site-footer a:hover {
   border-color: var(--paper);
+}
+
+.sound-toggle {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(28, 28, 28, 0.2);
+  border-radius: 50%;
+  background: rgba(247, 243, 234, 0.9);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(20, 18, 15, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.sound-toggle:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--vermillion);
+  outline-offset: 4px;
+}
+.sound-toggle.is-playing {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.sound-toggle__icon {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1;
+  transform-origin: center;
+}
+.sound-toggle.is-playing .sound-toggle__icon {
+  animation: sound-pulse 2.8s ease-in-out infinite;
 }
 
 .progress {
@@ -1795,6 +1843,12 @@ ol {
   .hero__title {
     font-size: 3.1rem;
   }
+  .sound-toggle {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 /* =========================================================
@@ -1829,5 +1883,20 @@ ol {
   }
   .scroll-cue i::after {
     animation: none;
+  }
+  .sound-toggle.is-playing .sound-toggle__icon {
+    animation: none;
+  }
+}
+
+@keyframes sound-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.86;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
   }
 }

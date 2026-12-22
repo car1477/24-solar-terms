@@ -339,6 +339,44 @@
   }
 
   /* ---------------------------------------------------------
+     环境音：默认关闭，点击右下角音符后播放。
+     --------------------------------------------------------- */
+  const soundToggle = $('#sound-toggle');
+  const ambient = $('#ambient-audio');
+
+  if (soundToggle && ambient) {
+    ambient.volume = 0.5;
+
+    const syncSoundUI = () => {
+      const playing = !ambient.paused;
+      soundToggle.classList.toggle('is-playing', playing);
+      soundToggle.setAttribute('aria-pressed', String(playing));
+      soundToggle.setAttribute(
+        'aria-label',
+        playing ? '暂停环境音乐' : '播放环境音乐'
+      );
+      soundToggle.title = playing ? '暂停环境音乐' : '播放环境音乐';
+    };
+
+    soundToggle.addEventListener('click', async () => {
+      if (ambient.paused) {
+        try {
+          await ambient.play();
+        } catch (err) {
+          console.error('环境音播放失败', err);
+        }
+      } else {
+        ambient.pause();
+      }
+    });
+
+    ['play', 'pause', 'ended'].forEach((eventName) => {
+      ambient.addEventListener(eventName, syncSoundUI);
+    });
+    syncSoundUI();
+  }
+
+  /* ---------------------------------------------------------
      初始化
      --------------------------------------------------------- */
   updateScore();

@@ -339,7 +339,7 @@
   }
 
   /* ---------------------------------------------------------
-     自然环境声：默认关闭，点击右下角音符后播放。
+     古风器乐：默认关闭，点击右下角音符后播放。
      --------------------------------------------------------- */
   const soundToggle = $('#sound-toggle');
   const ambient = $('#ambient-audio');
@@ -353,9 +353,9 @@
       soundToggle.setAttribute('aria-pressed', String(playing));
       soundToggle.setAttribute(
         'aria-label',
-        playing ? '暂停自然环境声' : '播放自然环境声'
+        playing ? '暂停古风器乐' : '播放古风器乐'
       );
-      soundToggle.title = playing ? '暂停自然环境声' : '播放自然环境声';
+      soundToggle.title = playing ? '暂停古风器乐' : '播放古风器乐';
     };
 
     soundToggle.addEventListener('click', async () => {
@@ -363,7 +363,7 @@
         try {
           await ambient.play();
         } catch (err) {
-          console.error('自然环境声播放失败', err);
+          console.error('古风器乐播放失败', err);
         }
       } else {
         ambient.pause();

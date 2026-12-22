@@ -35,7 +35,6 @@
         <a href="#autumn">秋</a>
         <a href="#winter">冬</a>
         <a href="#gallery">图鉴</a>
-        <a href="#notes">手记</a>
         <a href="#quiz">小测</a>
       </div>
     </nav>
@@ -48,7 +47,7 @@
       <p class="hero__sub">一岁四时 · 二十四色</p>
       <p class="hero__lead">太阳走完一圈，中国人把它读成二十四个名字，<br class="desktop-only">又读成二十四种颜色。</p>
       <div class="hero__palette" id="hero-palette" aria-hidden="true"></div>
-      <p class="hero__meta">九屏 · 约 3—5 分钟 · 四个节气切片 <span class="hero__ai">封面图 AI 生成</span></p>
+      <p class="hero__meta">八屏 · 约 3—5 分钟 · 四个节气切片 <span class="hero__ai">封面图 AI 生成</span></p>
     </div>
 
     <p class="hero__vertical" aria-hidden="true">春生 · 夏长 · 秋收 · 冬藏</p>
@@ -86,7 +85,7 @@
             </div>
             <div class="dial__terms" id="dial-terms"></div>
           </div>
-          <p class="dial-caption">悬停看节气 · 点击跳到色卡</p>
+          <p class="dial-caption">悬停或点选节气 · 跳到色卡</p>
         </div>
       </div>
 
@@ -681,107 +680,6 @@
             </figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="section notes" id="notes" data-season="winter">
-      <div class="section__inner">
-        <header class="section-head reveal">
-          <p class="kicker">创作手记 · 从 v1 到 v3</p>
-          <h2 class="display-title">好看不是终点，<br>“对得上”才是。</h2>
-          <p class="lead">四组场景都经历了版本修改。拖动每张图下方的滑块，看 v1 的直觉与最终版的修正；提示词与修改理由摘录如下。</p>
-        </header>
-
-        <div class="notes__list">
-          <article class="note-card reveal">
-            <div class="compare" style="--pos:50;">
-              <div class="compare__stage">
-                <img class="compare__img compare__img--before" src="assets/images/spring-v1.jpg" alt="立春 v1：冰雪初融的小溪、远山与老柳" width="1600" height="1067" loading="lazy" decoding="async">
-                <div class="compare__after">
-                  <img class="compare__img" src="assets/images/spring-v2.jpg" alt="立春 v2：清晨侧逆光下解冻的溪流与老柳新芽" width="1600" height="1067" loading="lazy" decoding="async">
-                </div>
-                <div class="compare__line" aria-hidden="true"></div>
-                <span class="compare__label compare__label--before">v1</span>
-                <span class="compare__label compare__label--after">v2</span>
-              </div>
-              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比立春 v1 与 v2">
-            </div>
-            <div class="note-card__text">
-              <p class="eyebrow">春 · 立春</p>
-              <h3>从“好看”到“有现场感”</h3>
-              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2</p>
-              <p class="prompt-quote">“清晨 7 点，低角度侧逆光；解冻溪流自远山蜿蜒而来，水面浮着薄冰与碎光；左前景老柳枝条抽出嫩黄新芽……”</p>
-              <p><strong>修改点：</strong>明确时间、光线、镜头、景深与色温；把“冰雪初融”从一个概念，变成一处可以站进去的现场。</p>
-            </div>
-          </article>
-
-          <article class="note-card reveal">
-            <div class="compare" style="--pos:50;">
-              <div class="compare__stage">
-                <img class="compare__img compare__img--before" src="assets/images/summer-v1.jpg" alt="夏至 v1：清晨荷塘与饮水的小鹿" width="1600" height="1067" loading="lazy" decoding="async">
-                <div class="compare__after">
-                  <img class="compare__img" src="assets/images/summer-v3.jpg" alt="夏至 v3：无角梅花鹿在薄雾荷塘饮水" width="1600" height="1067" loading="lazy" decoding="async">
-                </div>
-                <div class="compare__line" aria-hidden="true"></div>
-                <span class="compare__label compare__label--before">v1</span>
-                <span class="compare__label compare__label--after">v3</span>
-              </div>
-              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比夏至 v1 与 v3">
-            </div>
-            <div class="note-card__text">
-              <p class="eyebrow">夏 · 夏至</p>
-              <h3>把“鹿角解”从画面里拿掉</h3>
-              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2 → v3</p>
-              <p class="prompt-quote">“清晨 6 点，薄雾未散；右前景荷叶与一朵白荷；中景浅滩，一只无角的梅花鹿母鹿低头饮水，鹿身只占画面 1/5……”</p>
-              <p><strong>修改点：</strong>v2 的鹿角仍然明显，与“鹿角解”形成冲突。v3 提示词中不再出现“鹿角解”，明确“无角母鹿”，负面词里排除鹿角；v2 留档，最终采用 v3。</p>
-            </div>
-          </article>
-
-          <article class="note-card reveal">
-            <div class="compare" style="--pos:50;">
-              <div class="compare__stage">
-                <img class="compare__img compare__img--before" src="assets/images/autumn-v1.jpg" alt="霜降 v1：红枫叶上的白霜、柿子与远山" width="1600" height="1067" loading="lazy" decoding="async">
-                <div class="compare__after">
-                  <img class="compare__img" src="assets/images/autumn-v2.jpg" alt="霜降 v2：红枫叶缘凝霜，枝头挂着柿子" width="1600" height="1067" loading="lazy" decoding="async">
-                </div>
-                <div class="compare__line" aria-hidden="true"></div>
-                <span class="compare__label compare__label--before">v1</span>
-                <span class="compare__label compare__label--after">v2</span>
-              </div>
-              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比霜降 v1 与 v2">
-            </div>
-            <div class="note-card__text">
-              <p class="eyebrow">秋 · 霜降</p>
-              <h3>用“霜晶”做细节锚点</h3>
-              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2</p>
-              <p class="prompt-quote">“清晨侧逆光；左前景一枝红枫，叶缘凝着细白霜，霜晶在逆光中发亮；右侧疏枝上两枚橙红柿子……”</p>
-              <p><strong>修改点：</strong>把“霜”落到叶缘的霜晶上，明确柿子位置与虚化背景；删掉菊花，避免分散视线。</p>
-            </div>
-          </article>
-
-          <article class="note-card reveal">
-            <div class="compare" style="--pos:50;">
-              <div class="compare__stage">
-                <img class="compare__img compare__img--before" src="assets/images/winter-v1.jpg" alt="冬至 v1：雪后山居、红梅与青瓦屋檐" width="1600" height="1067" loading="lazy" decoding="async">
-                <div class="compare__after">
-                  <img class="compare__img" src="assets/images/winter-v2.jpg" alt="冬至 v2：雪后青瓦屋檐与斜出的老梅" width="1600" height="1067" loading="lazy" decoding="async">
-                </div>
-                <div class="compare__line" aria-hidden="true"></div>
-                <span class="compare__label compare__label--before">v1</span>
-                <span class="compare__label compare__label--after">v2</span>
-              </div>
-              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比冬至 v1 与 v2">
-            </div>
-            <div class="note-card__text">
-              <p class="eyebrow">冬 · 冬至</p>
-              <h3>用屋檐，把雪变成留白</h3>
-              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2</p>
-              <p class="prompt-quote">“大雪初停的清晨；近景青瓦屋檐覆着厚雪，屋檐下斜出一枝老梅，枝头数点朱红；远处山峦只露一层淡墨轮廓……”</p>
-              <p><strong>修改点：</strong>加屋檐作前景框架，把“雪”变成大片留白，红梅成为画面中唯一的暖色。</p>
-            </div>
-          </article>
-        </div>
-        <p class="season__source">完整提示词、v1/v2/v3 版本与生成记录见项目文档《图片生成记录.md》与《方案与提示词.md》。</p>
       </div>
     </section>
 

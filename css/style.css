@@ -857,10 +857,6 @@ ol {
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  padding: clamp(1.6rem, 3vw, 2.4rem);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--season-accent);
-  background: linear-gradient(135deg, var(--season-soft), rgba(255, 255, 255, 0.48));
 }
 
 .season-feature h3 {

@@ -1,11 +1,11 @@
-"""Generate an original, copyright-free ambient bed for the project.
+"""Generate an original natural soundscape for the project.
 
-The track is a slow D-major pad with a low tonic drone, sparse glass-like
-bells, and a little filtered air. It is synthesized from sine waves and
-seeded noise; no external samples or recordings are used.
+The track is a quiet forest stream at dawn: filtered water, a little wind,
+leaf rustle, and sparse birdsong. It is synthesized from seeded noise and
+simple chirp models; no external samples or recordings are used.
 
 Run with the bundled Python (numpy is available there), then encode with:
-ffmpeg -y -i assets/audio/ambient.wav -af "aecho=0.8:0.9:180|360:0.22|0.12" \
+ffmpeg -y -i assets/audio/ambient.wav -af "highpass=f=50,lowpass=f=11000,aecho=0.8:0.88:110|230:0.12|0.06,volume=1.25" \
   -codec:a libmp3lame -b:a 128k -ar 44100 assets/audio/ambient.mp3
 """
 
@@ -15,103 +15,190 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
-DURATION = 72.0
-N = int(SR * DURATION)
-T = np.arange(N, dtype=np.float64) / SR
+LOOP_SECONDS = 72.0
+XFADE_SECONDS = 2.0
+N_LOOP = int(SR * LOOP_SECONDS)
+N_XFADE = int(SR * XFADE_SECONDS)
+N_TOTAL = N_LOOP + N_XFADE
+T = np.arange(N_TOTAL, dtype=np.float64) / SR
 RNG = np.random.default_rng(20261222)
 
-LEFT = np.zeros(N, dtype=np.float64)
-RIGHT = np.zeros(N, dtype=np.float64)
 
-
-def lowpass(values: np.ndarray, alpha: float) -> np.ndarray:
-    out = np.empty_like(values)
-    state = 0.0
-    for i, value in enumerate(values):
-        state += alpha * (value - state)
-        out[i] = state
-    return out
-
-
-CHORDS = [
-    # Dadd9: D3 F#3 A3 E4
-    (0.0, [146.83, 185.00, 220.00, 329.63]),
-    # Bm7: B2 D3 F#3 A3
-    (18.0, [123.47, 146.83, 185.00, 220.00]),
-    # Gmaj7: G2 B2 D3 F#3
-    (36.0, [98.00, 123.47, 146.83, 185.00]),
-    # A6sus: A2 E3 F#3 B3
-    (54.0, [110.00, 164.81, 185.00, 246.94]),
-]
-
-for start, freqs in CHORDS:
-    envelope = np.interp(
-        T,
-        [start, start + 3.0, start + 17.0, start + 20.0],
-        [0.0, 1.0, 1.0, 0.0],
-        left=0.0,
-        right=0.0,
+def band_noise(n: int, low: float, high: float, order: float = 2.0) -> np.ndarray:
+    """Noise with a smooth band-pass shape, built in the frequency domain."""
+    noise = RNG.standard_normal(n).astype(np.float64)
+    spectrum = np.fft.rfft(noise)
+    freqs = np.fft.rfftfreq(n, 1.0 / SR)
+    freqs[0] = 1e-6
+    mask = (1.0 / (1.0 + (low / freqs) ** (2.0 * order))) * (
+        1.0 / (1.0 + (freqs / high) ** (2.0 * order))
     )
-    for index, freq in enumerate(freqs):
-        vibrato = 1.0 + 0.0018 * np.sin(
-            2 * np.pi * (0.07 + 0.013 * index) * T + index
-        )
-        wave = (
-            np.sin(2 * np.pi * freq * T + 0.4 * index)
-            + 0.20 * np.sin(2 * np.pi * freq * 2 * T + 0.2 * index)
-            + 0.05 * np.sin(2 * np.pi * freq * 3 * T + 0.1 * index)
-        ) * (0.040 * envelope * vibrato)
-        pan = 0.42 + 0.12 * (index % 2)
-        LEFT += wave * np.sqrt(1 - pan)
-        RIGHT += wave * np.sqrt(pan)
+    return np.fft.irfft(spectrum * mask, n)
 
-# Very low tonic drone, with a slow swell.
-drone = np.sin(2 * np.pi * 73.42 * T) * (
-    0.020 + 0.006 * np.sin(2 * np.pi * 0.035 * T)
-)
-LEFT += drone * 0.52
-RIGHT += drone * 0.48
 
-# A sparse bell every three seconds: D5, A4, E5, F#4, B4, C#5, E4, A4.
-bell_notes = [587.33, 440.00, 659.25, 369.99, 493.88, 554.37, 329.63, 440.00]
-for second in range(0, int(DURATION), 3):
-    freq = bell_notes[(second // 3) % len(bell_notes)]
-    local = np.maximum(T - second, 0.0)
-    envelope = np.where(
-        T >= second,
-        (1 - np.exp(-local / 0.018)) * np.exp(-local / 2.2),
-        0.0,
+def normalize(values: np.ndarray, rms: float = 1.0) -> np.ndarray:
+    return values / (np.sqrt(np.mean(values**2)) + 1e-12) * rms
+
+
+def pan_gains(pan: float) -> tuple[float, float]:
+    """Equal-power pan; 0 is hard left, 1 is hard right."""
+    return float(np.sqrt(1.0 - pan)), float(np.sqrt(pan))
+
+
+def water_channel() -> np.ndarray:
+    low = normalize(band_noise(N_TOTAL, 90, 700, 2.0), 0.60)
+    mid = normalize(band_noise(N_TOTAL, 450, 4200, 2.0), 0.46)
+    high = normalize(band_noise(N_TOTAL, 1600, 7500, 2.0), 0.16)
+    slow = 0.72 + 0.15 * np.sin(2 * np.pi * 0.071 * T + 0.3) + 0.06 * np.sin(
+        2 * np.pi * 0.237 * T + 1.7
     )
+    gurgle = 0.55 + 0.45 * np.sin(
+        2 * np.pi * 4.7 * T + 0.9 * np.sin(2 * np.pi * 0.19 * T + 0.4)
+    )
+    return normalize(low + mid + high * 0.20 * gurgle, 1.0) * slow
+
+
+def wind_channel() -> np.ndarray:
+    base = normalize(band_noise(N_TOTAL, 25, 260, 1.6), 1.0)
+    swell = 0.55 + 0.30 * np.sin(2 * np.pi * 0.031 * T + 1.2) + 0.15 * np.sin(
+        2 * np.pi * 0.077 * T + 0.4
+    )
+    return base * swell
+
+
+def leaves_channel() -> np.ndarray:
+    base = normalize(band_noise(N_TOTAL, 1800, 9000, 2.0), 1.0)
+    gust = (0.50 + 0.50 * np.sin(2 * np.pi * 0.087 * T + 0.7)) ** 4
+    return base * gust
+
+
+LEFT = np.zeros(N_TOTAL, dtype=np.float64)
+RIGHT = np.zeros(N_TOTAL, dtype=np.float64)
+
+# Water, wind and leaf layers, decorrelated between channels.
+LEFT += water_channel() * 0.24 + wind_channel() * 0.13 + leaves_channel() * 0.04
+RIGHT += water_channel() * 0.24 + wind_channel() * 0.13 + leaves_channel() * 0.04
+
+
+def add_syllable(
+    start: float,
+    f0: float,
+    f1: float,
+    duration: float,
+    amplitude: float,
+    pan: float,
+    warble: float = 0.0,
+    harmonics: tuple[float, float, float] = (1.0, 0.22, 0.08),
+) -> None:
+    """Add one short frequency-swept bird syllable."""
+    index = int(round(start * SR))
+    length = int(round(duration * SR))
+    if length <= 0 or index < 0 or index + length > N_TOTAL:
+        return
+    local = np.arange(length, dtype=np.float64) / SR
+    u = local / duration
+    curve = f0 + (f1 - f0) * (u**1.15)
+    if warble:
+        curve *= 1.0 + warble * np.sin(2 * np.pi * 14.0 * local + 0.4)
+    phase = 2 * np.pi * np.cumsum(curve) / SR
+    envelope = np.sin(np.pi * u) ** 1.35
     wave = (
-        np.sin(2 * np.pi * freq * T)
-        + 0.30 * np.sin(2 * np.pi * freq * 2.0 * T + 0.5)
-        + 0.10 * np.sin(2 * np.pi * freq * 3.01 * T + 0.9)
-    ) * (0.020 * envelope)
-    pan = 0.35 if (second // 3) % 2 else 0.65
-    LEFT += wave * np.sqrt(1 - pan)
-    RIGHT += wave * np.sqrt(pan)
+        harmonics[0] * np.sin(phase)
+        + harmonics[1] * np.sin(2.0 * phase + 0.4)
+        + harmonics[2] * np.sin(3.0 * phase + 0.9)
+    ) * (envelope * amplitude)
+    left_gain, right_gain = pan_gains(pan)
+    LEFT[index : index + length] += wave * left_gain
+    RIGHT[index : index + length] += wave * right_gain
 
-# Filtered air, decorrelated between channels.
-air_left = lowpass(RNG.standard_normal(N), 0.0025)
-air_right = lowpass(RNG.standard_normal(N), 0.0025)
-LEFT += air_left / (np.max(np.abs(air_left)) + 1e-9) * 0.008
-RIGHT += air_right / (np.max(np.abs(air_right)) + 1e-9) * 0.008
 
-# Global fade in/out; the chord crossfades already prevent hard boundaries.
-FADE = 1.5
-global_envelope = np.ones(N)
-fade_samples = int(FADE * SR)
-global_envelope[:fade_samples] = np.linspace(0, 1, fade_samples) ** 2
-global_envelope[-fade_samples:] = np.linspace(1, 0, fade_samples) ** 2
-LEFT *= global_envelope
-RIGHT *= global_envelope
+def add_bird_call(
+    start: float,
+    f0: float,
+    f1: float,
+    duration: float,
+    amplitude: float,
+    pan: float,
+    warble: float = 0.0,
+    harmonics: tuple[float, float, float] = (1.0, 0.22, 0.08),
+) -> None:
+    """A close bird call plus two soft forest reflections."""
+    add_syllable(start, f0, f1, duration, amplitude, pan, warble, harmonics)
+    add_syllable(
+        start + 0.115,
+        f0,
+        f1,
+        duration,
+        amplitude * 0.18,
+        1.0 - pan,
+        warble,
+        harmonics,
+    )
+    add_syllable(
+        start + 0.235,
+        f0,
+        f1,
+        duration,
+        amplitude * 0.08,
+        pan * 0.9,
+        warble,
+        harmonics,
+    )
 
-peak = max(np.max(np.abs(LEFT)), np.max(np.abs(RIGHT)))
-LEFT = LEFT / peak * 0.80
-RIGHT = RIGHT / peak * 0.80
 
-output = np.stack([LEFT, RIGHT], axis=1)
-output = (output * 32767).astype(np.int16)
+def bird_event(start: float, kind: int, pan: float, detune: float) -> None:
+    if kind == 0:  # three bright, rising sparrow notes
+        for i in range(3):
+            add_bird_call(start + i * 0.14, 3400 * detune, 4700 * detune, 0.085, 0.125, pan)
+    elif kind == 1:  # one long, gentle whistle
+        add_bird_call(start, 2700 * detune, 3500 * detune, 0.36, 0.095, pan, 0.010)
+    elif kind == 2:  # two falling notes
+        for i in range(2):
+            add_bird_call(start + i * 0.16, 4300 * detune, 3200 * detune, 0.11, 0.080, pan)
+    elif kind == 3:  # a distant cuckoo-like two-note call
+        for i in range(2):
+            add_bird_call(
+                start + i * 0.38,
+                650 * detune,
+                580 * detune,
+                0.28,
+                0.050,
+                pan,
+                harmonics=(1.0, 0.15, 0.05),
+            )
+    else:  # a quick warbler phrase
+        for i in range(4):
+            add_bird_call(start + i * 0.075, 3200 * detune, 3900 * detune, 0.06, 0.065, pan, 0.02)
+
+
+# Sparse, irregular calls: enough to feel alive, never a choir.
+bird_starts = np.sort(RNG.uniform(3.0, LOOP_SECONDS - 4.0, 18))
+for start in bird_starts:
+    kind = int(RNG.choice(5, p=[0.30, 0.24, 0.20, 0.10, 0.16]))
+    bird_event(
+        float(start),
+        kind,
+        float(RNG.uniform(0.24, 0.76)),
+        float(RNG.uniform(0.96, 1.04)),
+    )
+
+# A very light band-limit and a soft echo are applied by the ffmpeg step.
+LEFT -= np.mean(LEFT)
+RIGHT -= np.mean(RIGHT)
+peak = max(float(np.max(np.abs(LEFT))), float(np.max(np.abs(RIGHT))))
+LEFT = LEFT / peak * 0.82
+RIGHT = RIGHT / peak * 0.82
+
+# Crossfade the first two seconds with the generated two-second tail so the
+# 72-second file loops without a fade to silence.
+blend = np.linspace(0.0, 1.0, N_XFADE, endpoint=False)
+output_left = LEFT[:N_LOOP].copy()
+output_right = RIGHT[:N_LOOP].copy()
+output_left[:N_XFADE] = LEFT[N_LOOP : N_LOOP + N_XFADE] * (1.0 - blend) + LEFT[:N_XFADE] * blend
+output_right[:N_XFADE] = RIGHT[N_LOOP : N_LOOP + N_XFADE] * (1.0 - blend) + RIGHT[:N_XFADE] * blend
+
+output = np.stack([output_left, output_right], axis=1)
+output = (np.clip(output, -1.0, 1.0) * 32767).astype(np.int16)
 path = Path(__file__).resolve().parents[1] / "assets" / "audio" / "ambient.wav"
 path.parent.mkdir(parents=True, exist_ok=True)
 with wavemodule.open(str(path), "wb") as wav:
@@ -119,4 +206,4 @@ with wavemodule.open(str(path), "wb") as wav:
     wav.setsampwidth(2)
     wav.setframerate(SR)
     wav.writeframes(output.tobytes())
-print(f"wrote {path} ({DURATION:.0f}s, peak {peak:.4f})")
+print(f"wrote {path} ({LOOP_SECONDS:.0f}s loop + {XFADE_SECONDS:.0f}s tail, peak {peak:.4f})")

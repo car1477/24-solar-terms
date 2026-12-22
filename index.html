@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>一岁四时 · 二十四色｜二十四节气里的中国色</title>
+  <meta name="description" content="一岁四时 · 二十四色：用四个节气切片、二十四张色卡与四时四景，讲清二十四节气的太阳黄经依据、物候与常见误解。">
+  <meta name="theme-color" content="#F7F3EA">
+  <meta property="og:title" content="一岁四时 · 二十四色">
+  <meta property="og:description" content="太阳走完一圈，中国人把它读成二十四个名字，又读成二十四种颜色。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-bg.jpg">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/images/hero-bg.jpg" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#prologue">跳到正文</a>
+
+  <header class="hero" id="top">
+    <img class="hero__bg" src="assets/images/hero-bg.jpg" alt="" width="2346" height="1005" fetchpriority="high">
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="一岁四时，回到封面">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>一岁四时</span>
+      </a>
+      <div class="nav-scroll">
+        <a href="#prologue">序</a>
+        <a href="#spring">春</a>
+        <a href="#summer">夏</a>
+        <a href="#autumn">秋</a>
+        <a href="#winter">冬</a>
+        <a href="#gallery">图鉴</a>
+        <a href="#notes">手记</a>
+        <a href="#quiz">小测</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">二十四节气 · 中国色</p>
+      <h1 class="hero__title" aria-label="二十四节气">
+        <span aria-hidden="true">二</span><span aria-hidden="true">十</span><span aria-hidden="true">四</span><span aria-hidden="true">节</span><span aria-hidden="true">气</span>
+      </h1>
+      <p class="hero__sub">一岁四时 · 二十四色</p>
+      <p class="hero__lead">太阳走完一圈，中国人把它读成二十四个名字，<br class="desktop-only">又读成二十四种颜色。</p>
+      <div class="hero__palette" id="hero-palette" aria-hidden="true"></div>
+      <p class="hero__meta">九屏 · 约 3—5 分钟 · 四个节气切片 <span class="hero__ai">封面图 AI 生成</span></p>
+    </div>
+
+    <p class="hero__vertical" aria-hidden="true">春生 · 夏长 · 秋收 · 冬藏</p>
+    <a class="scroll-cue" href="#prologue"><span>向下</span><i aria-hidden="true"></i></a>
+  </header>
+
+  <main>
+    <section class="section prologue" id="prologue" data-season="prologue">
+      <div class="section__inner prologue__grid">
+        <div class="prologue__copy reveal">
+          <p class="kicker">序 · 太阳给的一年</p>
+          <h2 class="display-title">不是月亮，<br>是太阳走了一圈。</h2>
+          <p class="lead">二十四节气是中国人观察太阳周年运动而形成的时间知识体系：太阳沿黄经每运行 15°，就是一个节气；走完 360°，正好二十四个。</p>
+          <p class="body">农历不是纯阴历，而是阴阳合历。节气依据太阳位置划分，是农历中的阳历成分，不与月相直接对应。</p>
+          <div class="facts" aria-label="三个关键数字">
+            <div class="fact"><strong>15°</strong><span>太阳黄经</span></div>
+            <div class="fact"><strong>24</strong><span>个节气</span></div>
+            <div class="fact"><strong>72</strong><span>候 · 每节气三候</span></div>
+          </div>
+          <p class="note">2006 年入选首批国家级非物质文化遗产名录；2016 年 11 月 30 日列入联合国教科文组织人类非物质文化遗产代表作名录。</p>
+          <a class="text-link" href="#spring">从立春开始 <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="prologue__dial reveal">
+          <div class="dial" id="solar-dial" role="group" aria-label="二十四节气圆盘：悬停查看，点击跳到对应色卡">
+            <div class="dial__rotor" aria-hidden="true">
+              <div class="dial__rim"></div>
+              <div class="dial__ticks"></div>
+              <div class="dial__orbit"></div>
+            </div>
+            <div class="dial__center" aria-live="polite">
+              <span>太阳黄经</span>
+              <strong>15°</strong>
+              <small>一个节气</small>
+            </div>
+            <div class="dial__terms" id="dial-terms"></div>
+          </div>
+          <p class="dial-caption">悬停看节气 · 点击跳到色卡</p>
+        </div>
+      </div>
+
+      <div class="section__inner prologue__misread">
+        <article class="misread-card reveal">
+          <span class="misread-card__tag">常见误解 01</span>
+          <h3>“节气是农历，按月亮算？”</h3>
+          <p>不是。农历是阴阳合历；节气看太阳，按黄经每 15° 划分，与月相没有直接对应关系。</p>
+        </article>
+        <article class="misread-card reveal">
+          <span class="misread-card__tag">常见误解 02</span>
+          <h3>“节气只适用于黄河流域？”</h3>
+          <p>节气形成时以黄河流域为基准，后来为各地采用；具体物候、农谚与农事安排有明显地域差异，不能机械套用。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="season season--spring" id="spring" data-season="spring" style="--season-accent:#6F8C62; --season-soft:#E7E9D8;">
+      <figure class="photo-band" data-parallax>
+        <img src="assets/images/spring-v2.jpg" alt="立春时节的解冻溪流、薄冰与老柳新芽，写实摄影风格，AI 生成场景图" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption><span>立春 · 东风解冻</span><small>AI 生成场景图</small></figcaption>
+      </figure>
+      <div class="section__inner">
+        <header class="season__head reveal">
+          <span class="season__character" aria-hidden="true">春</span>
+          <div>
+            <p class="kicker">SPRING · 立春到谷雨</p>
+            <h2>春 · 东风解冻</h2>
+            <p class="season__intro">春天不是一夜之间来的。先是一点水声，一点柳黄，然后才是整座山的颜色。</p>
+          </div>
+        </header>
+
+        <article class="season-feature reveal">
+          <div class="season-feature__text">
+            <p class="eyebrow">节气切片 / 01</p>
+            <h3><span>立春</span><small>东风解冻</small></h3>
+            <p class="season-feature__meta">公历 2 月 3—5 日 · 太阳黄经 315°</p>
+            <p>立春是二十四节气之首。《月令七十二候集解》以“东风解冻”为初候：东风送来暖意，冰面开始松动。它是古人观察黄河流域物候的经验，各地春天到来的时间并不相同。</p>
+            <ul class="hou-list" aria-label="立春三候">
+              <li><b>一候</b>东风解冻</li>
+              <li><b>二候</b>蛰虫始振</li>
+              <li><b>三候</b>鱼陟负冰</li>
+            </ul>
+          </div>
+          <div class="season-feature__color">
+            <span class="big-swatch" style="--swatch:#B7C66A" aria-hidden="true"></span>
+            <strong>柳芽</strong>
+            <small>#B7C66A · 本作品设计解读</small>
+          </div>
+        </article>
+
+        <div class="term-grid reveal">
+          <article class="term-card" id="lichun" data-term="立春" data-date="2月3—5日" data-color="柳芽" data-season="spring" style="--swatch:#B7C66A">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="lichun-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>立春</strong><span>2月3—5日</span></span>
+              <span class="term-card__color">柳芽<small>#B7C66A</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="lichun-hou" hidden>
+              <p><b>一候</b>东风解冻</p>
+              <p><b>二候</b>蛰虫始振</p>
+              <p><b>三候</b>鱼陟负冰</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="yushui" data-term="雨水" data-date="2月18—20日" data-color="天青" data-season="spring" style="--swatch:#A6C3C9">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="yushui-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>雨水</strong><span>2月18—20日</span></span>
+              <span class="term-card__color">天青<small>#A6C3C9</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="yushui-hou" hidden>
+              <p><b>一候</b>獭祭鱼</p>
+              <p><b>二候</b>候雁北</p>
+              <p><b>三候</b>草木萌动</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="jingzhe" data-term="惊蛰" data-date="3月5—7日" data-color="桃夭" data-season="spring" style="--swatch:#E6B3AA">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="jingzhe-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>惊蛰</strong><span>3月5—7日</span></span>
+              <span class="term-card__color">桃夭<small>#E6B3AA</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="jingzhe-hou" hidden>
+              <p><b>一候</b>桃始华</p>
+              <p><b>二候</b>仓庚鸣</p>
+              <p><b>三候</b>鹰化为鸠</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="chunfen" data-term="春分" data-date="3月20—22日" data-color="青绿" data-season="spring" style="--swatch:#6F9E84">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="chunfen-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>春分</strong><span>3月20—22日</span></span>
+              <span class="term-card__color">青绿<small>#6F9E84</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="chunfen-hou" hidden>
+              <p><b>一候</b>玄鸟至</p>
+              <p><b>二候</b>雷乃发声</p>
+              <p><b>三候</b>始电</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="qingming" data-term="清明" data-date="4月4—6日" data-color="柳绿" data-season="spring" style="--swatch:#8FAE6B">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="qingming-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>清明</strong><span>4月4—6日</span></span>
+              <span class="term-card__color">柳绿<small>#8FAE6B</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="qingming-hou" hidden>
+              <p><b>一候</b>桐始华</p>
+              <p><b>二候</b>田鼠化为鴽</p>
+              <p><b>三候</b>虹始见</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="guyu" data-term="谷雨" data-date="4月19—21日" data-color="牡丹" data-season="spring" style="--swatch:#C87C8B">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="guyu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>谷雨</strong><span>4月19—21日</span></span>
+              <span class="term-card__color">牡丹<small>#C87C8B</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="guyu-hou" hidden>
+              <p><b>一候</b>萍始生</p>
+              <p><b>二候</b>鸣鸠拂其羽</p>
+              <p><b>三候</b>戴胜降于桑</p>
+            </div>
+          </article>
+        </div>
+        <p class="season__source">物候与立春日期据中国气象局 S4；其他日期为公历常见范围，具体以当年天文历为准。</p>
+      </div>
+    </section>
+
+    <section class="season season--summer" id="summer" data-season="summer" style="--season-accent:#5F8069; --season-soft:#DDE7DA;">
+      <figure class="photo-band" data-parallax>
+        <img src="assets/images/summer-v3.jpg" alt="夏至清晨荷塘，一只无角梅花鹿在浅滩低头饮水，薄雾与白荷，写实摄影风格，AI 生成场景图" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption><span>夏至 · 荷风鹿影</span><small>AI 生成场景图</small></figcaption>
+      </figure>
+      <div class="section__inner">
+        <header class="season__head reveal">
+          <span class="season__character" aria-hidden="true">夏</span>
+          <div>
+            <p class="kicker">SUMMER · 立夏到大暑</p>
+            <h2>夏 · 鹿角解</h2>
+            <p class="season__intro">白昼被拉到最长，影子缩到最短。荷叶把水面铺开，热意在叶脉里慢慢走。</p>
+          </div>
+        </header>
+
+        <article class="season-feature reveal">
+          <div class="season-feature__text">
+            <p class="eyebrow">节气切片 / 02</p>
+            <h3><span>夏至</span><small>鹿角解</small></h3>
+            <p class="season-feature__meta">公历 6 月 21—22 日 · 太阳黄经 90°</p>
+            <p>夏至这天，北半球白昼最长，正午太阳高度最高。《月令七十二候集解》以“鹿角解”为初候。页面用一只无角母鹿呼应这一物候，它是意象化表达，不是物种鉴定图。</p>
+            <ul class="hou-list" aria-label="夏至三候">
+              <li><b>一候</b>鹿角解</li>
+              <li><b>二候</b>蝉始鸣</li>
+              <li><b>三候</b>半夏生</li>
+            </ul>
+          </div>
+          <div class="season-feature__color">
+            <span class="big-swatch" style="--swatch:#C35A43" aria-hidden="true"></span>
+            <strong>朱明</strong>
+            <small>#C35A43 · 本作品设计解读</small>
+          </div>
+        </article>
+
+        <div class="term-grid reveal">
+          <article class="term-card" id="lixia" data-term="立夏" data-date="5月5—7日" data-color="新荷" data-season="summer" style="--swatch:#8FB59C">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="lixia-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>立夏</strong><span>5月5—7日</span></span>
+              <span class="term-card__color">新荷<small>#8FB59C</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="lixia-hou" hidden>
+              <p><b>一候</b>蝼蝈鸣</p>
+              <p><b>二候</b>蚯蚓出</p>
+              <p><b>三候</b>王瓜生</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="xiaoman" data-term="小满" data-date="5月20—22日" data-color="麦黄" data-season="summer" style="--swatch:#D8C078">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="xiaoman-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>小满</strong><span>5月20—22日</span></span>
+              <span class="term-card__color">麦黄<small>#D8C078</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="xiaoman-hou" hidden>
+              <p><b>一候</b>苦菜秀</p>
+              <p><b>二候</b>靡草死</p>
+              <p><b>三候</b>麦秋至</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="mangzhong" data-term="芒种" data-date="6月5—7日" data-color="梅青" data-season="summer" style="--swatch:#7DA38D">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="mangzhong-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>芒种</strong><span>6月5—7日</span></span>
+              <span class="term-card__color">梅青<small>#7DA38D</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="mangzhong-hou" hidden>
+              <p><b>一候</b>螳螂生</p>
+              <p><b>二候</b>鵙始鸣</p>
+              <p><b>三候</b>反舌无声</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="xiazhi" data-term="夏至" data-date="6月21—22日" data-color="朱明" data-season="summer" style="--swatch:#C35A43">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="xiazhi-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>夏至</strong><span>6月21—22日</span></span>
+              <span class="term-card__color">朱明<small>#C35A43</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="xiazhi-hou" hidden>
+              <p><b>一候</b>鹿角解</p>
+              <p><b>二候</b>蝉始鸣</p>
+              <p><b>三候</b>半夏生</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="xiaoshu" data-term="小暑" data-date="7月6—8日" data-color="荷粉" data-season="summer" style="--swatch:#E4B2B0">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="xiaoshu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>小暑</strong><span>7月6—8日</span></span>
+              <span class="term-card__color">荷粉<small>#E4B2B0</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="xiaoshu-hou" hidden>
+              <p><b>一候</b>温风至</p>
+              <p><b>二候</b>蟋蟀居壁</p>
+              <p><b>三候</b>鹰始鸷</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="dashu" data-term="大暑" data-date="7月22—24日" data-color="骄阳" data-season="summer" style="--swatch:#D98D4C">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="dashu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>大暑</strong><span>7月22—24日</span></span>
+              <span class="term-card__color">骄阳<small>#D98D4C</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="dashu-hou" hidden>
+              <p><b>一候</b>腐草为萤</p>
+              <p><b>二候</b>土润溽暑</p>
+              <p><b>三候</b>大雨时行</p>
+            </div>
+          </article>
+        </div>
+        <p class="season__source">物候与夏至日期据中国气象局 S5；其他日期为公历常见范围，具体以当年天文历为准。</p>
+      </div>
+    </section>
+
+    <section class="season season--autumn" id="autumn" data-season="autumn" style="--season-accent:#B0793D; --season-soft:#EFE2CC;">
+      <figure class="photo-band" data-parallax>
+        <img src="assets/images/autumn-v2.jpg" alt="霜降清晨，红枫叶缘凝着细白霜，枝头挂着柿子，远山薄雾，写实摄影风格，AI 生成场景图" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption><span>霜降 · 草木黄落</span><small>AI 生成场景图</small></figcaption>
+      </figure>
+      <div class="section__inner">
+        <header class="season__head reveal">
+          <span class="season__character" aria-hidden="true">秋</span>
+          <div>
+            <p class="kicker">AUTUMN · 立秋到霜降</p>
+            <h2>秋 · 草木黄落</h2>
+            <p class="season__intro">秋天把颜色收回来，只留几枚柿子这样的暖色。霜落在叶缘，像给时间加了一层很薄的注释。</p>
+          </div>
+        </header>
+
+        <article class="season-feature reveal">
+          <div class="season-feature__text">
+            <p class="eyebrow">节气切片 / 03</p>
+            <h3><span>霜降</span><small>草木黄落</small></h3>
+            <p class="season-feature__meta">公历 10 月 23—24 日 · 太阳黄经 210°</p>
+            <p>霜降是秋季最后一个节气。<strong>霜不是从天上“降”下来的</strong>，而是近地面水汽在低温物体表面凝华成的冰晶；霜降也不等于霜冻。有霜未必成灾，霜降节气也不必然出现霜冻。</p>
+            <ul class="hou-list" aria-label="霜降三候">
+              <li><b>一候</b>豺乃祭兽</li>
+              <li><b>二候</b>草木黄落</li>
+              <li><b>三候</b>蛰虫咸俯</li>
+            </ul>
+          </div>
+          <div class="season-feature__color">
+            <span class="big-swatch" style="--swatch:#B64631" aria-hidden="true"></span>
+            <strong>枫丹</strong>
+            <small>#B64631 · 本作品设计解读</small>
+          </div>
+        </article>
+
+        <div class="term-grid reveal">
+          <article class="term-card" id="liqiu" data-term="立秋" data-date="8月7—9日" data-color="秋香" data-season="autumn" style="--swatch:#C6B079">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="liqiu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>立秋</strong><span>8月7—9日</span></span>
+              <span class="term-card__color">秋香<small>#C6B079</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="liqiu-hou" hidden>
+              <p><b>一候</b>凉风至</p>
+              <p><b>二候</b>白露降</p>
+              <p><b>三候</b>寒蝉鸣</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="chushu" data-term="处暑" data-date="8月22—24日" data-color="藕荷" data-season="autumn" style="--swatch:#B9A5B0">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="chushu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>处暑</strong><span>8月22—24日</span></span>
+              <span class="term-card__color">藕荷<small>#B9A5B0</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="chushu-hou" hidden>
+              <p><b>一候</b>鹰乃祭鸟</p>
+              <p><b>二候</b>天地始肃</p>
+              <p><b>三候</b>禾乃登</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="bailu" data-term="白露" data-date="9月7—9日" data-color="月白" data-season="autumn" style="--swatch:#E5E6E0">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="bailu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>白露</strong><span>9月7—9日</span></span>
+              <span class="term-card__color">月白<small>#E5E6E0</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="bailu-hou" hidden>
+              <p><b>一候</b>鸿雁来</p>
+              <p><b>二候</b>玄鸟归</p>
+              <p><b>三候</b>群鸟养羞</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="qiufen" data-term="秋分" data-date="9月22—24日" data-color="桂金" data-season="autumn" style="--swatch:#D1A749">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="qiufen-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>秋分</strong><span>9月22—24日</span></span>
+              <span class="term-card__color">桂金<small>#D1A749</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="qiufen-hou" hidden>
+              <p><b>一候</b>雷始收声</p>
+              <p><b>二候</b>蛰虫坯户</p>
+              <p><b>三候</b>水始涸</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="hanlu" data-term="寒露" data-date="10月8—9日" data-color="赭石" data-season="autumn" style="--swatch:#A86A49">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="hanlu-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>寒露</strong><span>10月8—9日</span></span>
+              <span class="term-card__color">赭石<small>#A86A49</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="hanlu-hou" hidden>
+              <p><b>一候</b>鸿雁来宾</p>
+              <p><b>二候</b>雀入大水为蛤</p>
+              <p><b>三候</b>菊有黄华</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="shuangjiang" data-term="霜降" data-date="10月23—24日" data-color="枫丹" data-season="autumn" style="--swatch:#B64631">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="shuangjiang-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>霜降</strong><span>10月23—24日</span></span>
+              <span class="term-card__color">枫丹<small>#B64631</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="shuangjiang-hou" hidden>
+              <p><b>一候</b>豺乃祭兽</p>
+              <p><b>二候</b>草木黄落</p>
+              <p><b>三候</b>蛰虫咸俯</p>
+            </div>
+          </article>
+        </div>
+        <p class="season__source">物候与霜降日期据中国气象局 S6；其他日期为公历常见范围，具体以当年天文历为准。</p>
+      </div>
+    </section>
+
+    <section class="season season--winter" id="winter" data-season="winter" style="--season-accent:#526781; --season-soft:#DDE4EC;">
+      <figure class="photo-band" data-parallax>
+        <img src="assets/images/winter-v2.jpg" alt="冬至雪后，青瓦屋檐覆雪，一枝老梅斜出，数点朱红，远山淡墨，写实摄影风格，AI 生成场景图" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption><span>冬至 · 一阳生</span><small>AI 生成场景图</small></figcaption>
+      </figure>
+      <div class="section__inner">
+        <header class="season__head reveal">
+          <span class="season__character" aria-hidden="true">冬</span>
+          <div>
+            <p class="kicker">WINTER · 立冬到大寒</p>
+            <h2>冬 · 一阳生</h2>
+            <p class="season__intro">雪把声音压低，屋檐只剩一条冷灰的线。梅枝上那一点红，是冬天留给春天的回信。</p>
+          </div>
+        </header>
+
+        <article class="season-feature reveal">
+          <div class="season-feature__text">
+            <p class="eyebrow">节气切片 / 04</p>
+            <h3><span>冬至</span><small>一阳生</small></h3>
+            <p class="season-feature__meta">公历 12 月 21—23 日 · 太阳黄经 270°</p>
+            <p>冬至是冬季第四个节气，北半球白昼最短、正午太阳高度最低。“一阳生”是古人从阴阳消长出发的说法；冬至后进入“数九”，最冷时段常在三九，而不是冬至当天。</p>
+            <ul class="hou-list" aria-label="冬至三候">
+              <li><b>一候</b>蚯蚓结</li>
+              <li><b>二候</b>麋角解</li>
+              <li><b>三候</b>水泉动</li>
+            </ul>
+          </div>
+          <div class="season-feature__color">
+            <span class="big-swatch" style="--swatch:#384D63" aria-hidden="true"></span>
+            <strong>黛蓝</strong>
+            <small>#384D63 · 本作品设计解读</small>
+          </div>
+        </article>
+
+        <div class="term-grid reveal">
+          <article class="term-card" id="lidong" data-term="立冬" data-date="11月7—8日" data-color="玄青" data-season="winter" style="--swatch:#3D4B52">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="lidong-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>立冬</strong><span>11月7—8日</span></span>
+              <span class="term-card__color">玄青<small>#3D4B52</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="lidong-hou" hidden>
+              <p><b>一候</b>水始冰</p>
+              <p><b>二候</b>地始冻</p>
+              <p><b>三候</b>雉入大水为蜃</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="xiaoxue" data-term="小雪" data-date="11月22—23日" data-color="雪青" data-season="winter" style="--swatch:#B8C7D3">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="xiaoxue-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>小雪</strong><span>11月22—23日</span></span>
+              <span class="term-card__color">雪青<small>#B8C7D3</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="xiaoxue-hou" hidden>
+              <p><b>一候</b>虹藏不见</p>
+              <p><b>二候</b>天气上升地气下降</p>
+              <p><b>三候</b>闭塞而成冬</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="daxue" data-term="大雪" data-date="12月6—8日" data-color="素白" data-season="winter" style="--swatch:#EDECE5">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="daxue-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>大雪</strong><span>12月6—8日</span></span>
+              <span class="term-card__color">素白<small>#EDECE5</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="daxue-hou" hidden>
+              <p><b>一候</b>鹖鴠不鸣</p>
+              <p><b>二候</b>虎始交</p>
+              <p><b>三候</b>荔挺出</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="dongzhi" data-term="冬至" data-date="12月21—23日" data-color="黛蓝" data-season="winter" style="--swatch:#384D63">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="dongzhi-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>冬至</strong><span>12月21—23日</span></span>
+              <span class="term-card__color">黛蓝<small>#384D63</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="dongzhi-hou" hidden>
+              <p><b>一候</b>蚯蚓结</p>
+              <p><b>二候</b>麋角解</p>
+              <p><b>三候</b>水泉动</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="xiaohan" data-term="小寒" data-date="1月5—7日" data-color="梅红" data-season="winter" style="--swatch:#9D3E4A">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="xiaohan-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>小寒</strong><span>1月5—7日</span></span>
+              <span class="term-card__color">梅红<small>#9D3E4A</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="xiaohan-hou" hidden>
+              <p><b>一候</b>雁北乡</p>
+              <p><b>二候</b>鹊始巢</p>
+              <p><b>三候</b>雉始雊</p>
+            </div>
+          </article>
+
+          <article class="term-card" id="dahan" data-term="大寒" data-date="1月20—21日" data-color="靛青" data-season="winter" style="--swatch:#2E4962">
+            <button class="term-card__toggle" type="button" aria-expanded="false" aria-controls="dahan-hou">
+              <span class="term-card__swatch" aria-hidden="true"></span>
+              <span class="term-card__title"><strong>大寒</strong><span>1月20—21日</span></span>
+              <span class="term-card__color">靛青<small>#2E4962</small></span>
+              <span class="term-card__mark" aria-hidden="true"></span>
+              <span class="sr-only">展开三候</span>
+            </button>
+            <div class="term-card__hou" id="dahan-hou" hidden>
+              <p><b>一候</b>鸡始乳</p>
+              <p><b>二候</b>征鸟厉疾</p>
+              <p><b>三候</b>水泽腹坚</p>
+            </div>
+          </article>
+        </div>
+        <p class="season__source">物候与冬至日期据中国气象局 S7；其他日期为公历常见范围，具体以当年天文历为准。</p>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" data-season="winter">
+      <div class="section__inner">
+        <header class="section-head reveal">
+          <p class="kicker">图鉴 · 四时四景</p>
+          <h2 class="display-title">把四个节气，<br>留在四张画面里。</h2>
+          <p class="lead">四张写实摄影风格场景图，对应四个节气切片。它们由豆包自带生图工具生成，是示意性创作，不是实景纪实；物候本身也有地域差异。</p>
+        </header>
+
+        <div class="gallery__list">
+          <figure class="gallery__item reveal">
+            <div class="gallery__media">
+              <img src="assets/images/spring-v2.jpg" alt="立春：解冻溪流、薄冰与老柳新芽" width="1600" height="1067" loading="lazy" decoding="async">
+              <span class="ai-badge">AI 生成场景图</span>
+            </div>
+            <figcaption>
+              <p class="eyebrow">01 / 春</p>
+              <h3>立春 · 东风解冻</h3>
+              <p>溪水先醒，柳芽随后。冰裂的声音很小，但春天就是从这一点点松动开始的。</p>
+              <p class="caption-note">古人观察：东风解冻、蛰虫始振、鱼陟负冰。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery__item reveal">
+            <div class="gallery__media">
+              <img src="assets/images/summer-v3.jpg" alt="夏至：薄雾荷塘中一只无角梅花鹿在浅滩饮水" width="1600" height="1067" loading="lazy" decoding="async">
+              <span class="ai-badge">AI 生成场景图</span>
+            </div>
+            <figcaption>
+              <p class="eyebrow">02 / 夏</p>
+              <h3>夏至 · 荷风鹿影</h3>
+              <p>荷叶铺开，白荷举在叶间。无角母鹿低头饮水，像把夏天的热气压低了一点。</p>
+              <p class="caption-note">夏至三候：鹿角解、蝉始鸣、半夏生。画面用无角鹿呼应，不是物种图。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery__item reveal">
+            <div class="gallery__media">
+              <img src="assets/images/autumn-v2.jpg" alt="霜降：红枫叶缘凝霜，枝头挂着柿子，远山薄雾" width="1600" height="1067" loading="lazy" decoding="async">
+              <span class="ai-badge">AI 生成场景图</span>
+            </div>
+            <figcaption>
+              <p class="eyebrow">03 / 秋</p>
+              <h3>霜降 · 草木黄落</h3>
+              <p>霜先落在叶缘，像一层薄薄的白。柿子还挂在枝头，是秋天留下的最后一点暖色。</p>
+              <p class="caption-note">霜降三候：豺乃祭兽、草木黄落、蛰虫咸俯。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery__item reveal">
+            <div class="gallery__media">
+              <img src="assets/images/winter-v2.jpg" alt="冬至：雪后青瓦屋檐，一枝老梅斜出，数点朱红" width="1600" height="1067" loading="lazy" decoding="async">
+              <span class="ai-badge">AI 生成场景图</span>
+            </div>
+            <figcaption>
+              <p class="eyebrow">04 / 冬</p>
+              <h3>冬至 · 一阳生</h3>
+              <p>雪把屋檐压成一条安静的线。梅枝斜出，只有几点红，像在极致的冷里留了一点回音。</p>
+              <p class="caption-note">冬至三候：蚯蚓结、麋角解、水泉动。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes" id="notes" data-season="winter">
+      <div class="section__inner">
+        <header class="section-head reveal">
+          <p class="kicker">创作手记 · 从 v1 到 v3</p>
+          <h2 class="display-title">好看不是终点，<br>“对得上”才是。</h2>
+          <p class="lead">四组场景都经历了版本修改。拖动每张图下方的滑块，看 v1 的直觉与最终版的修正；提示词与修改理由摘录如下。</p>
+        </header>
+
+        <div class="notes__list">
+          <article class="note-card reveal">
+            <div class="compare" style="--pos:50;">
+              <div class="compare__stage">
+                <img class="compare__img compare__img--before" src="assets/images/spring-v1.jpg" alt="立春 v1：冰雪初融的小溪、远山与老柳" width="1600" height="1067" loading="lazy" decoding="async">
+                <div class="compare__after">
+                  <img class="compare__img" src="assets/images/spring-v2.jpg" alt="立春 v2：清晨侧逆光下解冻的溪流与老柳新芽" width="1600" height="1067" loading="lazy" decoding="async">
+                </div>
+                <div class="compare__line" aria-hidden="true"></div>
+                <span class="compare__label compare__label--before">v1</span>
+                <span class="compare__label compare__label--after">v2</span>
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比立春 v1 与 v2">
+            </div>
+            <div class="note-card__text">
+              <p class="eyebrow">春 · 立春</p>
+              <h3>从“好看”到“有现场感”</h3>
+              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2</p>
+              <p class="prompt-quote">“清晨 7 点，低角度侧逆光；解冻溪流自远山蜿蜒而来，水面浮着薄冰与碎光；左前景老柳枝条抽出嫩黄新芽……”</p>
+              <p><strong>修改点：</strong>明确时间、光线、镜头、景深与色温；把“冰雪初融”从一个概念，变成一处可以站进去的现场。</p>
+            </div>
+          </article>
+
+          <article class="note-card reveal">
+            <div class="compare" style="--pos:50;">
+              <div class="compare__stage">
+                <img class="compare__img compare__img--before" src="assets/images/summer-v1.jpg" alt="夏至 v1：清晨荷塘与饮水的小鹿" width="1600" height="1067" loading="lazy" decoding="async">
+                <div class="compare__after">
+                  <img class="compare__img" src="assets/images/summer-v3.jpg" alt="夏至 v3：无角梅花鹿在薄雾荷塘饮水" width="1600" height="1067" loading="lazy" decoding="async">
+                </div>
+                <div class="compare__line" aria-hidden="true"></div>
+                <span class="compare__label compare__label--before">v1</span>
+                <span class="compare__label compare__label--after">v3</span>
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比夏至 v1 与 v3">
+            </div>
+            <div class="note-card__text">
+              <p class="eyebrow">夏 · 夏至</p>
+              <h3>把“鹿角解”从画面里拿掉</h3>
+              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2 → v3</p>
+              <p class="prompt-quote">“清晨 6 点，薄雾未散；右前景荷叶与一朵白荷；中景浅滩，一只无角的梅花鹿母鹿低头饮水，鹿身只占画面 1/5……”</p>
+              <p><strong>修改点：</strong>v2 的鹿角仍然明显，与“鹿角解”形成冲突。v3 提示词中不再出现“鹿角解”，明确“无角母鹿”，负面词里排除鹿角；v2 留档，最终采用 v3。</p>
+            </div>
+          </article>
+
+          <article class="note-card reveal">
+            <div class="compare" style="--pos:50;">
+              <div class="compare__stage">
+                <img class="compare__img compare__img--before" src="assets/images/autumn-v1.jpg" alt="霜降 v1：红枫叶上的白霜、柿子与远山" width="1600" height="1067" loading="lazy" decoding="async">
+                <div class="compare__after">
+                  <img class="compare__img" src="assets/images/autumn-v2.jpg" alt="霜降 v2：红枫叶缘凝霜，枝头挂着柿子" width="1600" height="1067" loading="lazy" decoding="async">
+                </div>
+                <div class="compare__line" aria-hidden="true"></div>
+                <span class="compare__label compare__label--before">v1</span>
+                <span class="compare__label compare__label--after">v2</span>
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比霜降 v1 与 v2">
+            </div>
+            <div class="note-card__text">
+              <p class="eyebrow">秋 · 霜降</p>
+              <h3>用“霜晶”做细节锚点</h3>
+              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2</p>
+              <p class="prompt-quote">“清晨侧逆光；左前景一枝红枫，叶缘凝着细白霜，霜晶在逆光中发亮；右侧疏枝上两枚橙红柿子……”</p>
+              <p><strong>修改点：</strong>把“霜”落到叶缘的霜晶上，明确柿子位置与虚化背景；删掉菊花，避免分散视线。</p>
+            </div>
+          </article>
+
+          <article class="note-card reveal">
+            <div class="compare" style="--pos:50;">
+              <div class="compare__stage">
+                <img class="compare__img compare__img--before" src="assets/images/winter-v1.jpg" alt="冬至 v1：雪后山居、红梅与青瓦屋檐" width="1600" height="1067" loading="lazy" decoding="async">
+                <div class="compare__after">
+                  <img class="compare__img" src="assets/images/winter-v2.jpg" alt="冬至 v2：雪后青瓦屋檐与斜出的老梅" width="1600" height="1067" loading="lazy" decoding="async">
+                </div>
+                <div class="compare__line" aria-hidden="true"></div>
+                <span class="compare__label compare__label--before">v1</span>
+                <span class="compare__label compare__label--after">v2</span>
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="拖动对比冬至 v1 与 v2">
+            </div>
+            <div class="note-card__text">
+              <p class="eyebrow">冬 · 冬至</p>
+              <h3>用屋檐，把雪变成留白</h3>
+              <p class="note-card__meta">工具：豆包 · 比例 3:2 · 输出 1881×1254 · 版本：v1 → v2</p>
+              <p class="prompt-quote">“大雪初停的清晨；近景青瓦屋檐覆着厚雪，屋檐下斜出一枝老梅，枝头数点朱红；远处山峦只露一层淡墨轮廓……”</p>
+              <p><strong>修改点：</strong>加屋檐作前景框架，把“雪”变成大片留白，红梅成为画面中唯一的暖色。</p>
+            </div>
+          </article>
+        </div>
+        <p class="season__source">完整提示词、v1/v2/v3 版本与生成记录见项目文档《图片生成记录.md》与《方案与提示词.md》。</p>
+      </div>
+    </section>
+
+    <section class="section quiz" id="quiz" data-season="winter">
+      <div class="section__inner">
+        <header class="section-head reveal">
+          <p class="kicker">小测 · 结语</p>
+          <h2 class="display-title">看完之后，<br>试着回答三个问题。</h2>
+          <p class="lead">三道题，分别关于划分依据、物候对应与常见误解。选一个你觉得更准确的答案。</p>
+        </header>
+
+        <div class="quiz__list" id="quiz-list">
+          <article class="quiz__item reveal" data-question="0">
+            <h3><span>01</span>二十四节气主要根据什么划分？</h3>
+            <div class="quiz__options">
+              <button type="button" class="quiz__option" data-correct="false">A. 月相</button>
+              <button type="button" class="quiz__option" data-correct="true">B. 太阳周年运动 / 太阳黄经</button>
+              <button type="button" class="quiz__option" data-correct="false">C. 农历月份</button>
+            </div>
+            <p class="quiz__feedback" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="quiz__item reveal" data-question="1">
+            <h3><span>02</span>“鹿角解、蝉始鸣、半夏生”对应哪个节气？</h3>
+            <div class="quiz__options">
+              <button type="button" class="quiz__option" data-correct="false">A. 立春</button>
+              <button type="button" class="quiz__option" data-correct="true">B. 夏至</button>
+              <button type="button" class="quiz__option" data-correct="false">C. 霜降</button>
+              <button type="button" class="quiz__option" data-correct="false">D. 冬至</button>
+            </div>
+            <p class="quiz__feedback" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="quiz__item reveal" data-question="2">
+            <h3><span>03</span>下面哪句话更准确？</h3>
+            <div class="quiz__options">
+              <button type="button" class="quiz__option" data-correct="false">A. 霜是从天上降下来的</button>
+              <button type="button" class="quiz__option" data-correct="false">B. 霜和霜冻是一回事</button>
+              <button type="button" class="quiz__option" data-correct="true">C. 霜是近地面水汽凝华形成的，霜降不等于霜冻</button>
+            </div>
+            <p class="quiz__feedback" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+        <p class="quiz__score" id="quiz-score" aria-live="polite">已答 0 / 3 · 正确 0</p>
+
+        <div class="closing reveal">
+          <p class="kicker">结语</p>
+          <p class="closing__lead">节气不只是老黄历上的小字。它是太阳写给中国人的时间刻度，也是我们今天仍然可以借用的、一种更慢的看世界的方式。</p>
+          <p class="note">二十四色是本作品的设计解读，不是官方标准；AI 场景图是示意性创作，不是实景纪实；物候有地域差异，具体以当地当年为准。</p>
+        </div>
+
+        <div class="sources" id="sources">
+          <div class="sources__col reveal">
+            <p class="kicker">参考来源</p>
+            <ol class="source-list">
+              <li><a href="https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-sun-s-annual-motion-00647" target="_blank" rel="noopener">UNESCO：The Twenty-Four Solar Terms</a></li>
+              <li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li>
+              <li><a href="https://www.ihchina.cn/solarzx_details/8992.html" target="_blank" rel="noopener">中国非物质文化遗产网：2016 年列入人类非遗代表作名录</a></li>
+              <li><a href="https://www.cma.gov.cn/ztbd/2025zt/24jq/lichun/index.html" target="_blank" rel="noopener">中国气象局：二十四节气 · 立春</a></li>
+              <li><a href="https://www.cma.gov.cn/ztbd/2025zt/24jq/xiazhi/index.html" target="_blank" rel="noopener">中国气象局：二十四节气 · 夏至</a></li>
+              <li><a href="https://www.cma.gov.cn/ztbd/2025zt/24jq/shuangjiang/index.html" target="_blank" rel="noopener">中国气象局：二十四节气 · 霜降</a></li>
+              <li><a href="https://www.cma.gov.cn/ztbd/2025zt/24jq/dongzhi/index.html" target="_blank" rel="noopener">中国气象局：二十四节气 · 冬至</a></li>
+              <li>元·吴澄《月令七十二候集解》（古籍；以上官方页面转引）</li>
+            </ol>
+          </div>
+          <div class="sources__col reveal">
+            <p class="kicker">AI 使用声明</p>
+            <p>本项目的文本、检索与代码由 <strong>DeepSeek Harness</strong> 辅助；四时场景图由 <strong>豆包（Doubao）自带生图工具</strong>生成。所有事实与数据回查 UNESCO、中国非物质文化遗产网、中国气象局等官方来源；AI 图像为示意性创作，不是实景纪实；二十四色为本作品的设计解读，不是官方标准。</p>
+            <p class="note">本页为《人工智能通识Ⅰ》课程作业。不收集个人信息，不做用户追踪；图片和字体均无外部商业素材依赖。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section__inner footer__inner">
+      <p><span class="brand__mark" aria-hidden="true"></span> 一岁四时 · 二十四色</p>
+      <p>二十四节气里的中国色 · 课程作业 · 2026</p>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+</body>
+</html>

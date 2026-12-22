@@ -1125,16 +1125,16 @@ ol {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #D8D2C4;
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(0 round 16px);
   transition: clip-path 1.1s var(--ease);
 }
 .gallery__item.reveal .gallery__media {
-  clip-path: inset(0 0 100% 0);
+  clip-path: inset(0 0 100% 0 round 16px);
 }
 .gallery__item.reveal.is-visible .gallery__media {
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0 round 16px);
 }
 .gallery__media img {
   width: 100%;

@@ -12,7 +12,7 @@
 
   const cards = $$('.term-card');
   const navLinks = $$('.nav-scroll a');
-  const sections = ['prologue', 'spring', 'summer', 'autumn', 'winter', 'gallery', 'notes', 'quiz']
+  const sections = ['prologue', 'spring', 'summer', 'autumn', 'winter', 'gallery', 'quiz']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -74,6 +74,7 @@
       button.dataset.card = card.id;
       button.textContent = term;
       button.style.setProperty('--angle', `${index * 15}deg`);
+      if (index % 3 === 0) button.classList.add('is-major');
       button.setAttribute('aria-label', `${term}，太阳黄经 ${longitude} 度，${date}，跳到对应色卡`);
 
       const activate = () => {

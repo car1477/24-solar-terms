@@ -339,32 +339,78 @@
   }
 
   /* ---------------------------------------------------------
-     古风器乐：默认关闭，点击右下角音符后播放。
+     古风器乐：进入页面自动尝试播放；被浏览器拦截时，
+     首次点击、按键或触摸页面后开始播放。
      --------------------------------------------------------- */
   const soundToggle = $('#sound-toggle');
   const ambient = $('#ambient-audio');
 
   if (soundToggle && ambient) {
     ambient.volume = 0.5;
+    let gestureArmed = false;
+    const gestureEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
 
     const syncSoundUI = () => {
       const playing = !ambient.paused;
       soundToggle.classList.toggle('is-playing', playing);
       soundToggle.setAttribute('aria-pressed', String(playing));
-      soundToggle.setAttribute(
-        'aria-label',
-        playing ? '暂停古风器乐' : '播放古风器乐'
+      const label = playing
+        ? '暂停古风器乐'
+        : gestureArmed
+          ? '点击页面任意处播放古风器乐'
+          : '播放古风器乐';
+      soundToggle.setAttribute('aria-label', label);
+      soundToggle.title = label;
+    };
+
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((name) =>
+        window.removeEventListener(name, startOnGesture)
       );
-      soundToggle.title = playing ? '暂停古风器乐' : '播放古风器乐';
+      gestureArmed = false;
+    };
+
+    const armFirstGesture = () => {
+      if (gestureArmed) return;
+      gestureArmed = true;
+      gestureEvents.forEach((name) =>
+        window.addEventListener(name, startOnGesture, {
+          passive: name !== 'keydown',
+        })
+      );
+      syncSoundUI();
+    };
+
+    const tryPlay = async () => {
+      try {
+        await ambient.play();
+        removeGestureListeners();
+        syncSoundUI();
+        return true;
+      } catch (err) {
+        if (err && err.name !== 'NotAllowedError') {
+          console.warn('古风器乐播放失败', err);
+        }
+        armFirstGesture();
+        return false;
+      }
+    };
+
+    const startOnGesture = (event) => {
+      if (
+        event &&
+        event.target instanceof Element &&
+        event.target.closest('#sound-toggle')
+      ) {
+        return;
+      }
+      removeGestureListeners();
+      void tryPlay();
     };
 
     soundToggle.addEventListener('click', async () => {
       if (ambient.paused) {
-        try {
-          await ambient.play();
-        } catch (err) {
-          console.error('古风器乐播放失败', err);
-        }
+        await tryPlay();
       } else {
         ambient.pause();
       }
@@ -374,6 +420,7 @@
       ambient.addEventListener(eventName, syncSoundUI);
     });
     syncSoundUI();
+    void tryPlay();
   }
 
   /* ---------------------------------------------------------

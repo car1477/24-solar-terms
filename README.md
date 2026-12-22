@@ -2,7 +2,7 @@
 
 《人工智能通识Ⅰ》AIGC 综合应用项目。以“二十四节气 + 中国色”为主题的静态图文网页：九屏叙事、四个节气切片、二十四色卡、创作手记与小测。
 
-- 在线预览：https://car1477.github.io/24-solar-terms/ （GitHub Pages 部署后生效）
+- 在线预览：https://car1477.github.io/24-solar-terms/
 - 仓库：https://github.com/car1477/24-solar-terms
 
 ## 页面内容
